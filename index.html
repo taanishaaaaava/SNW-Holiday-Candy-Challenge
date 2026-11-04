@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fall DFYDS Challenge Reveal | Urban Decay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#d2c6f6;--purp:#2d194b;--ink:#130a25;--ink2:#1c0f36;--mist:#9b84e8;--glow:#f2ecff;--gold:#f0d9a8;--line:rgba(210,198,246,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--glow);font-family:Poppins,system-ui,sans-serif;overflow-x:hidden;min-height:100vh;
+background-image:radial-gradient(900px 500px at 15% -5%,rgba(155,132,232,.35),transparent 60%),radial-gradient(800px 600px at 100% 30%,rgba(210,198,246,.14),transparent 60%),radial-gradient(700px 500px at 0% 80%,rgba(45,25,75,.9),transparent 60%)}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:56px 0 28px}
+.eyebrow{letter-spacing:.34em;font-size:11px;text-transform:uppercase;color:var(--lav);opacity:.85}
+h1{font-weight:800;font-size:clamp(34px,8.5vw,76px);line-height:1;margin:14px 0 6px;letter-spacing:-.02em}
+h1 .ghost{background:linear-gradient(180deg,#fff,var(--lav) 55%,var(--mist));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(155,132,232,.55))}
+.serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--lav);font-size:clamp(18px,4vw,26px)}
+.dates{margin-top:10px;font-size:13px;color:#cfc4ee}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 8px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:14px 8px;background:rgba(255,255,255,.03);text-align:center}
+.stat b{display:block;font-size:clamp(20px,5vw,32px);font-weight:800;color:#fff}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lav);opacity:.8}
+.cta{display:flex;justify-content:center;margin:26px 0 6px}
+button.spray{font:700 15px Poppins;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:linear-gradient(135deg,#fff,var(--lav) 60%,var(--mist));border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 0 0 0 rgba(210,198,246,.6),0 10px 40px rgba(155,132,232,.45);animation:pulse 2.2s infinite}
+button.spray:disabled{animation:none;opacity:.55;cursor:default}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(210,198,246,0),0 10px 40px rgba(155,132,232,.45)}100%{box-shadow:0 0 0 0 rgba(210,198,246,0),0 10px 40px rgba(155,132,232,.45)}}
+.hint{text-align:center;font-size:12px;color:#b9acdc;margin-top:8px}
+section{margin:40px 0}
+#tiers{display:grid;gap:16px}
+.tier{position:relative;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,rgba(45,25,75,.75),rgba(19,10,37,.9));padding:22px 18px 24px;overflow:hidden}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.tname{font-weight:800;font-size:clamp(20px,4.6vw,30px)}
+.tname small{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;color:var(--lav);margin-top:2px}
+.tprize{font-weight:800;font-size:clamp(26px,6vw,40px);background:linear-gradient(180deg,#fff,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rules{font-size:12px;color:#c9bdea;margin-bottom:16px}
+.rules span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:0 6px 6px 0;background:rgba(255,255,255,.04)}
+.winners{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;min-height:90px}
+.win{border:1px solid rgba(210,198,246,.4);border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(210,198,246,.16),rgba(155,132,232,.06));opacity:0;transform:translateY(18px) scale(.96);filter:blur(8px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.win.in{opacity:1;transform:none;filter:none}
+.win .crown{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.win a{display:block;color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin:4px 0 8px;word-break:break-all}
+.win a:hover{color:var(--lav)}
+.win .m{display:flex;gap:14px;font-size:12px;color:#d8cef5}
+.win .m b{color:#fff;font-size:14px}
+.win .pz{margin-top:10px;font-weight:800;color:var(--ink);background:linear-gradient(135deg,#fff,var(--lav));display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px}
+.veil{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;
+background:radial-gradient(circle at 30% 30%,rgba(210,198,246,.55),transparent 55%),radial-gradient(circle at 75% 70%,rgba(155,132,232,.5),transparent 55%),rgba(19,10,37,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);transition:opacity 1.3s ease,transform 1.3s ease,filter 1.3s ease}
+.veil.off{opacity:0;transform:scale(1.25);filter:blur(14px);pointer-events:none}
+.veil .q{font-weight:800;font-size:clamp(22px,6vw,36px);letter-spacing:.04em}
+.veil .s{font-family:'Playfair Display',serif;font-style:italic;color:var(--lav);margin-top:6px}
+.veil::before,.veil::after{content:"";position:absolute;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);animation:drift 7s ease-in-out infinite}
+.veil::before{left:-10%;top:-10%}.veil::after{right:-12%;bottom:-12%;animation-delay:-3s}
+@keyframes drift{50%{transform:translate(18%,12%) scale(1.2)}}
+.vault{text-align:center;padding:10px 4px}
+.vault .lock{font-size:46px;filter:drop-shadow(0 0 14px rgba(210,198,246,.7))}
+.vault h3{font-weight:800;font-size:clamp(20px,5vw,28px);margin:6px 0}
+.vault p{color:#d2c8ee;font-size:14px;max-width:560px;margin:0 auto 14px}
+.chase{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left}
+.chase div{border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:12px;color:#d8cef5}
+.chase b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+h2{font-weight:800;font-size:clamp(22px,5vw,34px);margin-bottom:4px}
+.sub{color:#bdb0e0;font-size:13px;margin-bottom:14px}
+.tools{display:flex;gap:10px;margin-bottom:12px}
+input[type=search]{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:999px;padding:13px 18px;font:500 15px Poppins;outline:none}
+input[type=search]:focus{border-color:var(--lav);box-shadow:0 0 0 3px rgba(210,198,246,.2)}
+.find{min-height:22px;font-size:13px;color:var(--lav);margin-bottom:8px}
+.board{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.r{display:grid;grid-template-columns:44px 1fr 62px 92px;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(210,198,246,.1);font-size:14px}
+.r:last-child{border-bottom:0}
+.r.h{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);background:rgba(255,255,255,.04)}
+.r .rk{font-weight:800;color:var(--lav)}
+.r a{color:#fff;text-decoration:none;font-weight:600;word-break:break-all}
+.r .tg{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;color:var(--gold)}
+.r.w{background:linear-gradient(90deg,rgba(210,198,246,.14),transparent)}
+.r .n,.r .g{text-align:right;font-variant-numeric:tabular-nums}
+.r.hl{outline:2px solid var(--lav);outline-offset:-2px}
+.more{display:block;margin:14px auto 0;background:transparent;border:1px solid var(--line);color:var(--lav);border-radius:999px;padding:10px 22px;font:600 13px Poppins;cursor:pointer}
+footer{text-align:center;color:#a99cd0;font-size:11.5px;line-height:1.6;padding:30px 0 60px;max-width:640px;margin:0 auto}
+footer b{color:var(--lav)}
+@media(max-width:520px){.r{grid-template-columns:34px 1fr 48px 78px;padding:11px 10px;font-size:13px}.stats{gap:6px}.tier{padding:18px 12px 20px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Urban Decay × TikTok Shop</div>
+  <h1><span class="ghost">Fall DFYDS</span><br>Challenge</h1>
+  <div class="serif">the ghosting is over. the results are in.</div>
+  <div class="dates">Oct 4 – Oct 31 · $10,000 in prizes · 22 winner spots</div>
+  <div class="stats">
+    <div class="stat"><b id="s1">0</b><span>Creators posted</span></div>
+    <div class="stat"><b id="s2">0</b><span>Videos posted</span></div>
+    <div class="stat"><b id="s3">$0</b><span>Video GMV</span></div>
+  </div>
+  <div class="cta"><button class="spray" id="go">✨ Spray to reveal</button></div>
+  <div class="hint">or tap any veil below</div>
+</header>
+
+<section id="tiers"></section>
+
+<section>
+  <h2>Everyone on the board</h2>
+  <div class="sub">Find your handle and see exactly where you stand.</div>
+  <div class="tools"><input type="search" id="q" placeholder="Search your TikTok username…" autocomplete="off"></div>
+  <div class="find" id="find"></div>
+  <div class="board" id="board"></div>
+  <button class="more" id="more">Show more</button>
+</section>
+
+<footer>
+  <b>How winners were picked.</b> A creator wins the highest tier they qualify for: minimum videos posted Oct 4–31 <i>and</i> minimum GMV driven in the period. GMV shown is video-attributed GMV from the Video Analysis export for Oct 4–31. Only creators with 5+ videos or $200+ GMV are listed. LIVE-based entries aren't reflected in this export, so results may be updated once LIVE data is added.
+</footer>
+</div>
+
+<script>
+const D={"rows": [{"h": "ashleykaylamakeup", "v": 17, "g": 4788.04, "gw": 2111.46, "t": "mid"}, {"h": "messyboymom_sheena", "v": 3, "g": 3353.2, "gw": 2834.04, "t": ""}, {"h": "cr33pshit", "v": 1, "g": 2105.63, "gw": 59.0, "t": ""}, {"h": "saraitbeauty", "v": 13, "g": 1930.54, "gw": 165.99, "t": "entry"}, {"h": "officialkatjames", "v": 0, "g": 1904.47, "gw": 0, "t": ""}, {"h": "courtneyquarantine", "v": 0, "g": 1768.54, "gw": 0, "t": ""}, {"h": "smashbravo", "v": 7, "g": 1732.33, "gw": 1732.33, "t": ""}, {"h": "mayaslife.04", "v": 11, "g": 1569.32, "gw": 1569.32, "t": "entry"}, {"h": "notflnnn", "v": 3, "g": 1478.72, "gw": 210.55, "t": ""}, {"h": "awarf5243af", "v": 4, "g": 1435.47, "gw": 1435.47, "t": ""}, {"h": "krystalchasgirl", "v": 15, "g": 1336.0, "gw": 957.09, "t": "mid"}, {"h": "millennialneuromom84", "v": 0, "g": 1197.43, "gw": 0, "t": ""}, {"h": "dahlia.sanchez0", "v": 7, "g": 1169.43, "gw": 1169.43, "t": ""}, {"h": "carislocs", "v": 2, "g": 1098.73, "gw": 1098.73, "t": ""}, {"h": "sarahy_navarrete", "v": 9, "g": 970.05, "gw": 863.25, "t": ""}, {"h": "abbyfridman", "v": 0, "g": 744.04, "gw": 0, "t": ""}, {"h": "naimfinds", "v": 1, "g": 694.98, "gw": 694.98, "t": ""}, {"h": "watchkimshop", "v": 2, "g": 659.66, "gw": 23.94, "t": ""}, {"h": "esmarianacruz", "v": 0, "g": 631.11, "gw": 0, "t": ""}, {"h": "wheresmyjuul_", "v": 0, "g": 541.53, "gw": 0, "t": ""}, {"h": "roseshoppick", "v": 5, "g": 509.74, "gw": 509.74, "t": ""}, {"h": "mydlvz1", "v": 0, "g": 502.93, "gw": 0, "t": ""}, {"h": "elenaduquebeauty", "v": 0, "g": 486.58, "gw": 0, "t": ""}, {"h": "slyninbklyn", "v": 0, "g": 460.83, "gw": 0, "t": ""}, {"h": "elladbeauty", "v": 0, "g": 450.34, "gw": 0, "t": ""}, {"h": "dewycindy", "v": 6, "g": 445.13, "gw": 445.13, "t": ""}, {"h": "pnw.bethany", "v": 6, "g": 443.3, "gw": 443.3, "t": ""}, {"h": "desigurl70", "v": 10, "g": 441.3, "gw": 441.3, "t": "entry"}, {"h": "ashlandandco", "v": 0, "g": 436.93, "gw": 0, "t": ""}, {"h": "danagbuys", "v": 2, "g": 397.89, "gw": 20.8, "t": ""}, {"h": "luckylynndee", "v": 0, "g": 385.67, "gw": 0, "t": ""}, {"h": "bonnie909270", "v": 2, "g": 353.74, "gw": 353.74, "t": ""}, {"h": "jackeeviral74", "v": 1, "g": 298.73, "gw": 0.0, "t": ""}, {"h": "bbobfan1", "v": 3, "g": 271.2, "gw": 271.2, "t": ""}, {"h": "dailyshopdealzz", "v": 1, "g": 261.63, "gw": 31.36, "t": ""}, {"h": "lindseyingleee", "v": 2, "g": 260.6, "gw": 260.6, "t": ""}, {"h": "starfaise", "v": 1, "g": 248.55, "gw": 97.55, "t": ""}, {"h": "alexsharesitall", "v": 1, "g": 244.94, "gw": 244.94, "t": ""}, {"h": "undiaalavez2002", "v": 26, "g": 233.52, "gw": 233.52, "t": "entry"}, {"h": "luisdelmar9", "v": 0, "g": 221.04, "gw": 0, "t": ""}, {"h": "jenn.dubb", "v": 2, "g": 218.92, "gw": 218.92, "t": ""}, {"h": "ddf.bffg.gf", "v": 8, "g": 210.22, "gw": 210.22, "t": ""}, {"h": "908lolo4", "v": 6, "g": 90.38, "gw": 90.38, "t": ""}, {"h": "aprils_shops", "v": 5, "g": 62.6, "gw": 62.6, "t": ""}, {"h": "curvetrendz", "v": 5, "g": 57.49, "gw": 57.49, "t": ""}, {"h": "topsecretdeals101", "v": 9, "g": 42.5, "gw": 42.5, "t": ""}, {"h": "theclumsiestgirl", "v": 6, "g": 40.92, "gw": 40.92, "t": ""}, {"h": "ksaucedo47", "v": 5, "g": 37.83, "gw": 37.83, "t": ""}, {"h": "blue.twelve12", "v": 5, "g": 34.32, "gw": 34.32, "t": ""}, {"h": "mmaylynnlove", "v": 5, "g": 31.0, "gw": 31.0, "t": ""}, {"h": "kayciesdeals", "v": 7, "g": 28.0, "gw": 28.0, "t": ""}, {"h": "tiffany.thomas23", "v": 5, "g": 26.1, "gw": 26.1, "t": ""}, {"h": "cassiebrittybeauty", "v": 5, "g": 21.64, "gw": 21.64, "t": ""}, {"h": "laurelwilson46", "v": 6, "g": 20.88, "gw": 20.88, "t": ""}, {"h": "creadora5536", "v": 9, "g": 17.0, "gw": 17.0, "t": ""}, {"h": "melirp79", "v": 5, "g": 13.0, "gw": 13.0, "t": ""}, {"h": "gflores150", "v": 5, "g": 10.84, "gw": 10.84, "t": ""}, {"h": "mskayladrew", "v": 15, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "macostac36", "v": 14, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "srijana_acharya", "v": 14, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "melissa_cueto", "v": 12, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "fabyglam85", "v": 9, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "leresaaguilar", "v": 9, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "bchickenpicklepickleb", "v": 7, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "keyonnarose1111", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "angalangal88", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "upliftingminds3", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "ashleycraft2020", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "kristy181818", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "socal.disney.mama", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "elizabeth19244", "v": 6, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "cinnataco725", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "belenybooo", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "erin_thefab40sera", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "thezoo26", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "sewingwithtae", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "msthorton", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "antiguaros", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "amarjitkaur275", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "85morenabella", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "kateworld2025", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "sullygracebeauty", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "samrock732", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "clothesreimagined", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "mrirshop", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}, {"h": "primeribswife", "v": 5, "g": 0.0, "gw": 0.0, "t": ""}], "tot": {"creators": 1458, "videos": 2382, "gmv": 45836.5}};
+const TIERS=[
+ {k:'entry',name:'Spark',sub:'the first spray of glow',prize:200,pool:2000,slots:10,vids:10,gmv:200},
+ {k:'mid',name:'Glow',sub:'now we\'re cooking',prize:500,pool:3500,slots:7,vids:15,gmv:500},
+ {k:'top',name:'Ghost Queen',sub:'the legendary tier',prize:900,pool:4500,slots:5,vids:20,gmv:900}
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+const rows=D.rows;
+function count(el,to,pre=''){const t0=performance.now(),d=1600;(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}
+count($('#s1'),D.tot.creators);count($('#s2'),D.tot.videos);count($('#s3'),Math.round(D.tot.gmv),'$');
+
+const tiersEl=$('#tiers');
+TIERS.slice().reverse().forEach(T=>{ // show top first
+  const w=rows.filter(r=>r.t===T.k).sort((a,b)=>b.g-a.g);
+  const el=document.createElement('div');el.className='tier';el.id='t-'+T.k;
+  let body='';
+  if(w.length){
+    body='<div class="winners">'+w.map(r=>`<div class="win"><div class="crown">♛ ${T.name} winner</div><a href="https://www.tiktok.com/@${r.h}" target="_blank" rel="noopener">@${r.h}</a><div class="m"><span><b>${r.v}</b> videos</span><span><b>${fmt(r.g)}</b> GMV</span></div><div class="pz">${fmt(T.prize)} prize</div></div>`).join('')+'</div>';
+  }else{
+    const chase=rows.filter(r=>r.v>=15||r.g>=900).sort((a,b)=>Math.min(b.v/T.vids,b.g/T.gmv)-Math.min(a.v/T.vids,a.g/T.gmv)).slice(0,3);
+    body=`<div class="vault"><div class="lock">🔒</div><h3>The vault stays sealed</h3><p>Nobody hit ${T.vids} videos <b>and</b> ${fmt(T.gmv)} GMV this round. These creators came the closest:</p><div class="chase">${chase.map(r=>`<div><b>@${r.h}</b>${r.v}/${T.vids} videos · ${fmt(r.g)} GMV</div>`).join('')}</div></div>`;
+  }
+  el.innerHTML=`<div class="thead"><div class="tname">${T.name}<small>${T.sub}</small></div><div class="tprize">${fmt(T.prize)}<span style="font-size:.4em;-webkit-text-fill-color:#cfc4ee"> / winner</span></div></div>
+  <div class="rules"><span>${T.vids}+ videos or LIVEs</span><span>${fmt(T.gmv)}+ GMV</span><span>${T.slots} winner spots</span><span>${fmt(T.pool)} pool</span></div>${body}
+  <div class="veil" data-k="${T.k}"><div class="q">Who made it? 👻</div><div class="s">tap to spray away the mist</div></div>`;
+  tiersEl.appendChild(el);
+});
+
+/* confetti + sparkle */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();addEventListener('resize',size);
+const COL=['#ffffff','#d2c6f6','#9b84e8','#f0d9a8','#b79cf2'];
+function burst(x,y,n=70){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,g:.14,l:1,d:.012+Math.random()*.012,r:2+Math.random()*4,c:COL[i%COL.length],st:Math.random()<.4})}}
+(function loop(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;if(p.st){cx.save();cx.translate(p.x,p.y);cx.rotate(p.l*6);cx.fillRect(-p.r,-.7,p.r*2,1.4);cx.fillRect(-.7,-p.r,1.4,p.r*2);cx.restore()}else{cx.beginPath();cx.arc(p.x,p.y,p.r/1.6,0,7);cx.fill()}}cx.globalAlpha=1;requestAnimationFrame(loop)})();
+
+function reveal(k,delay=0){
+  const el=$('#t-'+k),v=el.querySelector('.veil');
+  setTimeout(()=>{
+    if(v.classList.contains('off'))return;
+    const r=el.getBoundingClientRect();burst(r.left+r.width/2,Math.min(Math.max(r.top+r.height/2,80),innerHeight-80),90);
+    v.classList.add('off');
+    el.querySelectorAll('.win').forEach((w,i)=>setTimeout(()=>{w.classList.add('in');const b=w.getBoundingClientRect();burst(b.left+b.width/2,b.top+30,26)},500+i*260));
+  },delay);
+}
+document.querySelectorAll('.veil').forEach(v=>v.addEventListener('click',()=>reveal(v.dataset.k)));
+$('#go').addEventListener('click',e=>{
+  e.target.disabled=true;e.target.textContent='✨ Spraying…';
+  const order=['entry','mid','top'];let t=0;
+  order.forEach(k=>{const el=$('#t-'+k);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),t);reveal(k,t+700);t+=3600});
+  setTimeout(()=>{e.target.textContent='🎉 All revealed'},t);
+});
+
+/* board */
+let shown=15,term='';
+const board=$('#board');
+const label={top:'$900 winner',mid:'$500 winner',entry:'$200 winner'};
+function draw(){
+  const list=rows.filter(r=>!term||r.h.toLowerCase().includes(term));
+  const vis=term?list:list.slice(0,shown);
+  board.innerHTML='<div class="r h"><div>#</div><div>Creator</div><div style="text-align:right">Videos</div><div style="text-align:right">GMV</div></div>'+vis.map(r=>{const i=rows.indexOf(r)+1;return `<div class="r ${r.t?'w':''}"><div class="rk">${i}</div><div><a href="https://www.tiktok.com/@${r.h}" target="_blank" rel="noopener">@${r.h}</a>${r.t?`<span class="tg">♛ ${label[r.t]}</span>`:''}</div><div class="n">${r.v}</div><div class="g">${fmt(r.g)}</div></div>`}).join('');
+  $('#more').style.display=term||shown>=list.length?'none':'block';
+  const f=$('#find');
+  if(!term)f.textContent='';
+  else if(!list.length)f.textContent='Not on the board yet. Creators need 5+ videos or $200+ GMV to be listed. Keep posting! ✨';
+  else if(list.length===1){const r=list[0];f.textContent=r.t?`@${r.h} is a ${label[r.t]}! 🎉`:`@${r.h}: ${r.v} videos and ${fmt(r.g)} GMV. Almost there!`}
+  else f.textContent=list.length+' creators match';
+}
+$('#q').addEventListener('input',e=>{term=e.target.value.trim().replace(/^@/,'').toLowerCase();draw()});
+$('#more').addEventListener('click',()=>{shown+=20;draw()});
+draw();
+</script>
+</body>
+</html>
